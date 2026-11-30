@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const source = fs.readFileSync(new URL('../assets/js/date-utils.js', import.meta.url), 'utf8');
+const context = { window: {}, Intl };
+vm.runInNewContext(source, context);
+const { madridDate, dayState } = context.window.AdventDates;
+
+// Instants propers a mitjanit que comproven que s'aplica Europa/Madrid, no el fus local del dispositiu.
+assert.equal(madridDate(new Date('2026-11-30T22:30:00Z')), '2026-11-30');
+assert.equal(madridDate(new Date('2026-11-30T23:30:00Z')), '2026-12-01');
+assert.equal(dayState(1, new Date('2026-11-30T22:30:00Z')), 'locked');
+assert.equal(dayState(1, new Date('2026-11-30T23:30:00Z')), 'available');
+assert.equal(dayState(10, new Date('2026-12-10T12:00:00Z')), 'available');
+assert.equal(dayState(11, new Date('2026-12-10T12:00:00Z')), 'locked');
+assert.equal(dayState(24, new Date('2026-12-25T12:00:00Z')), 'available');
+console.log('Proves de dates superades.');

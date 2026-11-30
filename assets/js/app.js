@@ -36,7 +36,7 @@
       calendar.appendChild(shelf);
     });
     var today = window.AdventDates.madridDate();
-    document.getElementById('calendar-status').textContent = today < '2026-12-01' ? 'Les sorpreses s’obriran l’1 de desembre.' : today > '2026-12-24' ? 'Totes les sorpreses ja estan disponibles.' : 'Avui pots descobrir les sorpreses que ja han arribat.';
+    document.getElementById('calendar-status').textContent = today < '2026-12-01' ? 'Les sorpreses s’obriran a partir de l’1 de desembre.' : today > '2026-12-24' ? 'Totes les sorpreses ja estan disponibles.' : 'Avui pots descobrir les sorpreses que ja han arribat.';
   }
   function openReward(reward, button) {
     if (window.AdventDates.dayState(reward.day) === 'locked') { announce('Aquesta sorpresa encara no es pot descobrir. Torna el dia ' + reward.day + ' de desembre!'); return; }

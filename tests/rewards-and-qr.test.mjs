@@ -7,6 +7,12 @@ const rewardsContext = { window: {} };
 vm.runInNewContext(rewardsSource, rewardsContext);
 const rewards = rewardsContext.window.ADVENT_REWARDS;
 
+const indexSource = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const appSource = fs.readFileSync(new URL('../assets/js/app.js', import.meta.url), 'utf8');
+assert.match(indexSource, /<title>Calendari d'Advent Silvia<\/title>/);
+assert.match(indexSource, /Durant desembre obre el teu calendari d'advent personalitzat i deixa't sorprendre!/);
+assert.match(appSource, /Les sorpreses s’obriran a partir de l’1 de desembre\./);
+
 const layoutSource = fs.readFileSync(new URL('../assets/js/visual-layout.js', import.meta.url), 'utf8');
 vm.runInNewContext(layoutSource, rewardsContext);
 const layout = rewardsContext.window.ADVENT_VISUAL_LAYOUT;
@@ -20,17 +26,25 @@ assert.deepEqual(new Set(layout.map((item) => item.kind)), new Set(['book', 'gif
 assert.equal(rewards.length, 24);
 assert.deepEqual(JSON.parse(JSON.stringify(rewards[0])), {
   day: 1, type: 'physical', title: 'Un asesinato por Navidad',
-  message: 'El primer regal no és digital. Una història plena de misteri t’espera amagada en algun racó de casa. Seràs capaç de trobar-la?',
-  hint: 'No soc una biblioteca, però hi viuen centenars d’històries. Algunes ja han estat viscudes; d’altres encara esperen el seu moment. Busca entre les que descansen dretes i trobaràs una nova aventura.'
+  message: "Comencem aquest Advent amb una història plena de misteri. El primer regal t'espera amagat en algun racó de casa. Seràs capaç de trobar-lo?",
+  hint: "No soc una biblioteca, però hi viuen centenars d'històries. Algunes ja han estat viscudes; d'altres encara esperen el seu moment. Busca entre les que descansen dretes i trobaràs una nova aventura."
 });
 
 const urls = [
   'https://drive.google.com/file/d/1uOD0WLHW8qdqJZv4DcarpG_IIc-O2E5z/view?usp=drivesdk',
   'https://drive.google.com/file/d/1_Bdoz26_p0ZdKgR72mi9kZxLZLuaDZK8/view?usp=drivesdk'
 ];
-assert.deepEqual(JSON.parse(JSON.stringify(rewards.slice(1, 3).map(({ day, type, title, message, url }) => ({ day, type, title, message, url })))), [
-  { day: 2, type: 'digital', title: 'Un stalker por Navidad', message: 'La segona sorpresa arriba en format digital. Prepara’t per descobrir una nova història!', url: urls[0] },
-  { day: 3, type: 'digital', title: 'Concédeme un deseo', message: 'Avui els desitjos es converteixen en pàgines. Aquí tens una nova lectura per continuar aquest Advent literari.', url: urls[1] }
+assert.deepEqual(JSON.parse(JSON.stringify(rewards.filter((reward) => [2, 3, 4, 7, 10, 14, 18].includes(reward.day)))), [
+  { day: 2, type: 'physical', title: 'Liposan i gomes de cabell', message: "Avui t'esperen dos petits detalls per al dia a dia. Però abans hauràs de descobrir on s'amaguen!", hint: "Hi ha instants que no passen mai, encara que el temps continuï avançant. Busca prop d'un d'aquests records que s'han quedat quiets." },
+  { day: 3, type: 'physical', title: 'Piruleta i paraigües de xocolata', message: "Una sorpresa ben dolça s'ha amagat per casa. Avui toca seguir la pista i deixar-se endur per l'esperit nadalenc!", hint: "Hi ha un petit bosc que només ens visita uns dies a l'any. Entre les seves branques, alguna cosa dolça ha decidit passar desapercebuda." },
+  { day: 4, type: 'digital', title: 'Un stalker por Navidad', message: "Avui la sorpresa arriba en format digital. Prepara't per descobrir una nova història!", url: urls[0] },
+  { day: 7, type: 'digital', title: 'Concédeme un deseo', message: 'Avui els desitjos es converteixen en pàgines. Aquí tens una nova lectura per continuar aquest Advent literari.', url: urls[1] },
+  { day: 10, type: 'physical', title: 'Nadal a primera vista', message: "Una nova història nadalenca t'està esperant. Aquesta vegada hauràs de mirar les coses amb una mica més d'atenció!", hint: 'Per descobrir aquesta història, primer hauràs de trobar allò que ajuda els teus ulls a descobrir-ne moltes altres.' },
+  { day: 14, type: 'physical', title: 'Night Shade', message: "Hi ha una nova història amagada a casa. La pista d'avui potser et farà veure les coses des d'una altra perspectiva.", hint: "Hi ha un racó de casa on algú et mira cada vegada que t'hi acostes, però mai no et diu res. La teva sorpresa és molt a prop." },
+  { day: 18, type: 'physical', title: "Set dies per dir-te t'estimo", message: 'Algunes històries estan fetes per emocionar-nos. Avui en tens una de nova esperant-te en un lloc especial.', hint: "Quan el dia s'acomiada i les històries es converteixen en somnis, hi ha un petit guardià que vetlla silenciosament les últimes coses que deixes enrere." }
+]);
+assert.deepEqual(JSON.parse(JSON.stringify(rewards.filter((reward) => [5, 6, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 22, 23, 24].includes(reward.day)).map(({ day, title }) => ({ day, title })))), [
+  { day: 5, title: 'El relat de la finestra encesa' }, { day: 6, title: 'La clau del personatge' }, { day: 8, title: 'Un misteri entre cobertes' }, { day: 9, title: 'La ruta de les paraules boniques' }, { day: 11, title: 'El mapa d’un conte tranquil' }, { day: 12, title: 'La nota del dotzè dia' }, { day: 13, title: 'Tretze línies de sort' }, { day: 15, title: 'Una veu entre la neu' }, { day: 16, title: 'El sobre color bordeus' }, { day: 17, title: 'La història que encara no coneixíem' }, { day: 19, title: 'Una pausa entre dos capítols' }, { day: 20, title: 'El racó dels secrets' }, { day: 21, title: 'El solstici dels lectors' }, { day: 22, title: 'Dues espurnes de Nadal' }, { day: 23, title: 'Vint-i-tres promeses de conte' }, { day: 24, title: 'L’últim regal de la llibreria' }
 ]);
 
 const qrContext = { window: {} };

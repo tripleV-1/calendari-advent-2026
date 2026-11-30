@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Un calendari d'Advent literari amb 24 sorpreses.">
+    <title>El nostre Calendari d'Advent</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Desembre de 2026</p>
+        <h1>El nostre Calendari d'Advent</h1>
+        <p class="subtitle">24 dies, 24 sorpreses i moltes històries per descobrir.</p>
+        <p class="intro">Durant desembre podràs descobrir algunes sorpreses. Obre i deixa't sorprendre!</p>
+      </header>
+
+      <section class="library" aria-labelledby="library-title">
+        <div class="library-heading">
+          <h2 id="library-title">La nostra llibreria de sorpreses</h2>
+          <p id="calendar-status" aria-live="polite"></p>
+        </div>
+        <div id="calendar" class="bookshelf" aria-label="Dies del calendari d'Advent"></div>
+      </section>
+    </main>
+
+    <footer>Fet amb estima, llibres i una mica de màgia.</footer>
+
+    <div id="reward-modal" class="modal" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-date modal-message" tabindex="-1">
+        <button id="close-modal" class="close-button" type="button" aria-label="Tanca la sorpresa">×</button>
+        <p id="modal-date" class="modal-date"></p>
+        <p id="modal-type" class="modal-type"></p>
+        <h2 id="modal-title"></h2>
+        <p id="modal-message"></p>
+        <div id="reward-extra"></div>
+      </section>
+    </div>
+
+    <script src="assets/js/rewards.js"></script>
+    <script src="assets/js/date-utils.js"></script>
+    <script src="assets/js/qr.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

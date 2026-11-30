@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   var rewards = window.ADVENT_REWARDS || [];
+  var visualLayout = window.ADVENT_VISUAL_LAYOUT || [];
   var storageKey = 'calendari-advent-2026-visited';
   var calendar = document.getElementById('calendar');
   var modal = document.getElementById('reward-modal');
@@ -15,15 +16,24 @@
   function labelFor(reward, state, visited) { var status = state === 'locked' ? 'bloquejat' : visited ? 'disponible i visitat' : 'disponible i no visitat'; return 'Dia ' + reward.day + ', ' + status + (state === 'locked' ? '.' : '. ' + reward.title); }
   function render() {
     var days = visitedDays(); calendar.textContent = '';
-    rewards.forEach(function (reward) {
+    var rewardByDay = rewards.reduce(function (result, reward) { result[reward.day] = reward; return result; }, {});
+    var layout = visualLayout.length === rewards.length ? visualLayout : rewards.map(function (reward) { return { day: reward.day, shelf: Math.ceil(reward.day / 6), kind: 'book', palette: 'sage', span: 2 }; });
+    [1, 2, 3, 4].forEach(function (shelfNumber) {
+      var shelf = document.createElement('div'); shelf.className = 'shelf-row shelf-row--' + shelfNumber;
+      layout.filter(function (item) { return item.shelf === shelfNumber; }).forEach(function (item) {
+      var reward = rewardByDay[item.day];
+      if (!reward) return;
       var state = window.AdventDates.dayState(reward.day), seen = days.includes(reward.day);
       var button = document.createElement('button'); button.type = 'button';
-      button.className = 'book book--' + ((reward.day - 1) % 6) + ' ' + (state === 'locked' ? 'is-locked' : seen ? 'is-visited' : 'is-available');
+      button.className = 'calendar-item item--' + item.kind + ' item--' + item.palette + (item.featured ? ' item--featured' : '') + ' ' + (state === 'locked' ? 'is-locked' : seen ? 'is-visited' : 'is-available');
+      button.style.setProperty('--span', item.span);
       button.dataset.day = reward.day; button.setAttribute('aria-label', labelFor(reward, state, seen));
       var number = document.createElement('span'); number.className = 'book-number'; number.textContent = reward.day;
       var mark = document.createElement('span'); mark.className = 'book-mark'; mark.setAttribute('aria-hidden', 'true'); mark.textContent = state === 'locked' ? '🔒' : seen ? '✦' : '✧';
       button.append(number, mark);
-      button.addEventListener('click', function () { openReward(reward, button); }); calendar.appendChild(button);
+      button.addEventListener('click', function () { openReward(reward, button); }); shelf.appendChild(button);
+    });
+      calendar.appendChild(shelf);
     });
     var today = window.AdventDates.madridDate();
     document.getElementById('calendar-status').textContent = today < '2026-12-01' ? 'Les sorpreses s’obriran l’1 de desembre.' : today > '2026-12-24' ? 'Totes les sorpreses ja estan disponibles.' : 'Avui pots descobrir les sorpreses que ja han arribat.';

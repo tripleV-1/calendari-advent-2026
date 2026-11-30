@@ -7,6 +7,16 @@ const rewardsContext = { window: {} };
 vm.runInNewContext(rewardsSource, rewardsContext);
 const rewards = rewardsContext.window.ADVENT_REWARDS;
 
+const layoutSource = fs.readFileSync(new URL('../assets/js/visual-layout.js', import.meta.url), 'utf8');
+vm.runInNewContext(layoutSource, rewardsContext);
+const layout = rewardsContext.window.ADVENT_VISUAL_LAYOUT;
+assert.equal(layout.length, 24);
+assert.deepEqual([...layout].map((item) => item.day).sort((a, b) => a - b), Array.from({ length: 24 }, (_, index) => index + 1));
+assert.notDeepEqual(layout.map((item) => item.day), Array.from({ length: 24 }, (_, index) => index + 1));
+assert.equal(layout.filter((item) => item.featured).length, 1);
+assert.equal(layout.find((item) => item.featured).day, 24);
+assert.deepEqual(new Set(layout.map((item) => item.kind)), new Set(['book', 'gift', 'door', 'ornament', 'envelope']));
+
 assert.equal(rewards.length, 24);
 assert.deepEqual(JSON.parse(JSON.stringify(rewards[0])), {
   day: 1, type: 'physical', title: 'Un asesinato por Navidad',

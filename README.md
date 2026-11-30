@@ -16,7 +16,9 @@ Edita `assets/js/rewards.js`. Cada bloc correspon a un dia:
 - `hint`: pista, només per als regals físics.
 - `url`: adreça del regal digital.
 
-Per a un regal digital, enganxa una URL real que comenci per `https://` (o `http://`). L'aplicació genera localment un codi QR escanejable i mostra el botó **Obre el regal**. Si deixes `url: ''`, es veurà el missatge «Aquesta sorpresa s’està preparant», sense QR ni enllaç. Els textos s'insereixen com a text, no com a codi HTML.
+Per a un regal digital, enganxa una URL real que comenci per `https://` (o `http://`). L'aplicació genera localment un codi QR escanejable i mostra el botó **Obre enllaç**. Si deixes `url: ''`, es veurà el missatge «Aquesta sorpresa s’està preparant», sense QR ni enllaç. Els textos s'insereixen com a text, no com a codi HTML.
+
+Els QR es generen íntegrament al navegador amb [qrcode-generator 1.4.4](https://github.com/kazuhikoarase/qrcode-generator), inclòs a `assets/js/qrcode-generator.js` sota llicència MIT. No s'envia cap URL a cap servei extern. Si la generació falla, l'enllaç continua disponible i la interfície mostra un avís en català.
 
 ## Publicar a GitHub Pages
 

@@ -3,9 +3,9 @@
  * una adreça real per al regal digital; així es mostrarà l'estat provisional.
  */
 window.ADVENT_REWARDS = [
-  { day: 1, type: 'digital', title: 'Una pàgina per encetar el desembre', message: 'Una petita lectura per obrir la porta a vint-i-quatre dies d’històries.', url: '' },
-  { day: 2, type: 'physical', title: 'El punt de llibre secret', message: 'Avui t’espera una sorpresa a casa.', hint: 'Busca en aquell racó on descansen les nostres històries preferides.' },
-  { day: 3, type: 'digital', title: 'Carta des d’una biblioteca imaginària', message: 'Una carta breu per llegir amb una tassa calenta.', url: '' },
+  { day: 1, type: 'physical', title: 'Un asesinato por Navidad', message: 'El primer regal no és digital. Una història plena de misteri t’espera amagada en algun racó de casa. Seràs capaç de trobar-la?', hint: 'No soc una biblioteca, però hi viuen centenars d’històries. Algunes ja han estat viscudes; d’altres encara esperen el seu moment. Busca entre les que descansen dretes i trobaràs una nova aventura.' },
+  { day: 2, type: 'digital', title: 'Un stalker por Navidad', message: 'La segona sorpresa arriba en format digital. Prepara’t per descobrir una nova història!', url: 'https://drive.google.com/file/d/1uOD0WLHW8qdqJZv4DcarpG_IIc-O2E5z/view?usp=drivesdk' },
+  { day: 3, type: 'digital', title: 'Concédeme un deseo', message: 'Avui els desitjos es converteixen en pàgines. Aquí tens una nova lectura per continuar aquest Advent literari.', url: 'https://drive.google.com/file/d/1_Bdoz26_p0ZdKgR72mi9kZxLZLuaDZK8/view?usp=drivesdk' },
   { day: 4, type: 'physical', title: 'Un capítol embolicat', message: 'Una sorpresa per guardar molt a prop.', hint: 'Mira allà on acostumem a deixar les lectures que encara ens esperen.' },
   { day: 5, type: 'digital', title: 'El relat de la finestra encesa', message: 'Una història provisional per a una tarda lenta.', url: '' },
   { day: 6, type: 'physical', title: 'La clau del personatge', message: 'Un detall que podria pertànyer a un protagonista molt estimat.', hint: 'Cerca prop d’un lloc còmode per seure i llegir.' },

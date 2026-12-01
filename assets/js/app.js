@@ -13,7 +13,8 @@
   function visitedDays() { try { return JSON.parse(localStorage.getItem(storageKey) || '[]').filter(Number.isInteger); } catch (_) { return []; } }
   function remember(day) { try { var days = visitedDays(); if (!days.includes(day)) localStorage.setItem(storageKey, JSON.stringify(days.concat(day))); } catch (_) { /* El calendari continua funcionant sense emmagatzematge. */ } }
   function formattedDate(day) { return day + ' de desembre de 2026'; }
-  function labelFor(reward, state, visited) { var status = state === 'locked' ? 'bloquejat' : visited ? 'disponible i visitat' : 'disponible i no visitat'; return 'Dia ' + reward.day + ', ' + status + (state === 'locked' ? '.' : '. ' + reward.title); }
+  function visibleTitle(reward) { return reward.displayTitle || reward.title; }
+  function labelFor(reward, state, visited) { var status = state === 'locked' ? 'bloquejat' : visited ? 'disponible i visitat' : 'disponible i no visitat'; return 'Dia ' + reward.day + ', ' + status + (state === 'locked' ? '.' : '. ' + visibleTitle(reward)); }
   function render() {
     var days = visitedDays(); calendar.textContent = '';
     var rewardByDay = rewards.reduce(function (result, reward) { result[reward.day] = reward; return result; }, {});
@@ -44,7 +45,7 @@
     remember(reward.day); opener = button;
     document.getElementById('modal-date').textContent = 'Dia ' + formattedDate(reward.day);
     document.getElementById('modal-type').textContent = reward.type === 'digital' ? 'Regal digital' : 'Regal físic';
-    document.getElementById('modal-title').textContent = reward.title;
+    document.getElementById('modal-title').textContent = visibleTitle(reward);
     document.getElementById('modal-message').textContent = reward.message;
     var extra = document.getElementById('reward-extra'); extra.textContent = '';
     if (reward.type === 'physical') { var hint = document.createElement('p'); hint.className = 'hint'; hint.textContent = 'Pista: ' + reward.hint; extra.appendChild(hint); }

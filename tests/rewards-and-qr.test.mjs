@@ -25,8 +25,8 @@ assert.deepEqual(new Set(layout.map((item) => item.kind)), new Set(['book', 'gif
 
 assert.equal(rewards.length, 24);
 assert.deepEqual(JSON.parse(JSON.stringify(rewards[0])), {
-  day: 1, type: 'physical', title: 'Un asesinato por Navidad',
-  message: "Comencem aquest Advent amb una història plena de misteri. El primer regal t'espera amagat en algun racó de casa. Seràs capaç de trobar-lo?",
+  day: 1, type: 'physical', title: 'Un asesinato por Navidad', displayTitle: 'Un misteri per començar',
+  message: "Comencem aquest Advent amb una sorpresa amagada. Segueix la pista i descobreix què t'espera!",
   hint: "No soc una biblioteca, però hi viuen centenars d'històries. Algunes ja han estat viscudes; d'altres encara esperen el seu moment. Busca entre les que descansen dretes i trobaràs una nova aventura."
 });
 
@@ -35,14 +35,15 @@ const urls = [
   'https://drive.google.com/file/d/1_Bdoz26_p0ZdKgR72mi9kZxLZLuaDZK8/view?usp=drivesdk'
 ];
 assert.deepEqual(JSON.parse(JSON.stringify(rewards.filter((reward) => [2, 3, 4, 7, 10, 14, 18].includes(reward.day)))), [
-  { day: 2, type: 'physical', title: 'Liposan i gomes de cabell', message: "Avui t'esperen dos petits detalls per al dia a dia. Però abans hauràs de descobrir on s'amaguen!", hint: "Hi ha instants que no passen mai, encara que el temps continuï avançant. Busca prop d'un d'aquests records que s'han quedat quiets." },
-  { day: 3, type: 'physical', title: 'Piruleta i paraigües de xocolata', message: "Una sorpresa ben dolça s'ha amagat per casa. Avui toca seguir la pista i deixar-se endur per l'esperit nadalenc!", hint: "Hi ha un petit bosc que només ens visita uns dies a l'any. Entre les seves branques, alguna cosa dolça ha decidit passar desapercebuda." },
-  { day: 4, type: 'digital', title: 'Un stalker por Navidad', message: "Avui la sorpresa arriba en format digital. Prepara't per descobrir una nova història!", url: urls[0] },
-  { day: 7, type: 'digital', title: 'Concédeme un deseo', message: 'Avui els desitjos es converteixen en pàgines. Aquí tens una nova lectura per continuar aquest Advent literari.', url: urls[1] },
-  { day: 10, type: 'physical', title: 'Nadal a primera vista', message: "Una nova història nadalenca t'està esperant. Aquesta vegada hauràs de mirar les coses amb una mica més d'atenció!", hint: 'Per descobrir aquesta història, primer hauràs de trobar allò que ajuda els teus ulls a descobrir-ne moltes altres.' },
-  { day: 14, type: 'physical', title: 'Night Shade', message: "Hi ha una nova història amagada a casa. La pista d'avui potser et farà veure les coses des d'una altra perspectiva.", hint: "Hi ha un racó de casa on algú et mira cada vegada que t'hi acostes, però mai no et diu res. La teva sorpresa és molt a prop." },
-  { day: 18, type: 'physical', title: "Set dies per dir-te t'estimo", message: 'Algunes històries estan fetes per emocionar-nos. Avui en tens una de nova esperant-te en un lloc especial.', hint: "Quan el dia s'acomiada i les històries es converteixen en somnis, hi ha un petit guardià que vetlla silenciosament les últimes coses que deixes enrere." }
+  { day: 2, type: 'physical', title: 'Liposan i gomes de cabell', displayTitle: 'Els petits detalls compten', message: 'De vegades, les coses més petites ens poden fer somriure. Avui toca buscar una mica!', hint: "Hi ha instants que no passen mai, encara que el temps continuï avançant. Busca prop d'un d'aquests records que s'han quedat quiets." },
+  { day: 3, type: 'physical', title: 'Piruleta i paraigües de xocolata', displayTitle: 'Una mica de màgia nadalenca', message: 'La màgia del desembre amaga sorpreses als llocs més inesperats. Seràs capaç de trobar-la?', hint: "Hi ha un petit bosc que només ens visita uns dies a l'any. Entre les seves branques, alguna cosa dolça ha decidit passar desapercebuda." },
+  { day: 4, type: 'digital', title: 'Un stalker por Navidad', displayTitle: 'Una sorpresa inesperada', message: "Avui tens una nova sorpresa esperant-te. Obre-la i descobreix què hi ha darrere!", url: urls[0] },
+  { day: 7, type: 'digital', title: 'Concédeme un deseo', displayTitle: 'Demana un desig', message: "Tanca els ulls, pensa en un desig i deixa't sorprendre.", url: urls[1] },
+  { day: 10, type: 'physical', title: 'Nadal a primera vista', displayTitle: 'Mira una mica més enllà', message: "Hi ha coses que només descobrim quan ens hi fixem una mica més. Segueix la pista!", hint: 'Per descobrir aquesta història, primer hauràs de trobar allò que ajuda els teus ulls a descobrir-ne moltes altres.' },
+  { day: 14, type: 'physical', title: 'Night Shade', displayTitle: "El reflex d'un secret", message: "No tot és el que sembla. Avui hauràs d'observar amb atenció.", hint: "Hi ha un racó de casa on algú et mira cada vegada que t'hi acostes, però mai no et diu res. La teva sorpresa és molt a prop." },
+  { day: 18, type: 'physical', title: "Set dies per dir-te t'estimo", displayTitle: 'Un secret abans de somiar', message: "Les millors sorpreses de vegades ens esperen quan el dia està a punt d'acabar.", hint: "Quan el dia s'acomiada i les històries es converteixen en somnis, hi ha un petit guardià que vetlla silenciosament les últimes coses que deixes enrere." }
 ]);
+assert.match(appSource, /function visibleTitle\(reward\) \{ return reward\.displayTitle \|\| reward\.title; \}/);
 assert.deepEqual(JSON.parse(JSON.stringify(rewards.filter((reward) => [5, 6, 8, 9, 11, 12, 13, 15, 16, 17, 19, 20, 21, 22, 23, 24].includes(reward.day)).map(({ day, title }) => ({ day, title })))), [
   { day: 5, title: 'El relat de la finestra encesa' }, { day: 6, title: 'La clau del personatge' }, { day: 8, title: 'Un misteri entre cobertes' }, { day: 9, title: 'La ruta de les paraules boniques' }, { day: 11, title: 'El mapa d’un conte tranquil' }, { day: 12, title: 'La nota del dotzè dia' }, { day: 13, title: 'Tretze línies de sort' }, { day: 15, title: 'Una veu entre la neu' }, { day: 16, title: 'El sobre color bordeus' }, { day: 17, title: 'La història que encara no coneixíem' }, { day: 19, title: 'Una pausa entre dos capítols' }, { day: 20, title: 'El racó dels secrets' }, { day: 21, title: 'El solstici dels lectors' }, { day: 22, title: 'Dues espurnes de Nadal' }, { day: 23, title: 'Vint-i-tres promeses de conte' }, { day: 24, title: 'L’últim regal de la llibreria' }
 ]);

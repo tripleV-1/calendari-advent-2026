@@ -7,6 +7,11 @@
   var modal = document.getElementById('reward-modal');
   var dialog = modal.querySelector('.modal-dialog');
   var closeButton = document.getElementById('close-modal');
+  var lockedToast = document.getElementById('locked-day-toast');
+  var lockedToastMessage = document.getElementById('locked-day-toast-message');
+  var closeLockedToastButton = document.getElementById('close-locked-day-toast');
+  var lockedToastTimer = null;
+  var lockedToastHideTimer = null;
   var opener = null;
 
   function isSafeUrl(value) { try { var url = new URL(value); return url.protocol === 'https:' || url.protocol === 'http:'; } catch (_) { return false; } }
@@ -15,6 +20,9 @@
   function formattedDate(day) { return day + ' de desembre de 2026'; }
   function visibleTitle(reward) { return reward.displayTitle || reward.title; }
   function labelFor(reward, state, visited) { var status = state === 'locked' ? 'bloquejat' : visited ? 'disponible i visitat' : 'disponible i no visitat'; return 'Dia ' + reward.day + ', ' + status + (state === 'locked' ? '.' : '. ' + visibleTitle(reward)); }
+  function clearLockedToastTimers() { if (lockedToastTimer) window.clearTimeout(lockedToastTimer); if (lockedToastHideTimer) window.clearTimeout(lockedToastHideTimer); lockedToastTimer = null; lockedToastHideTimer = null; }
+  function hideLockedToast() { clearLockedToastTimers(); if (lockedToast.hidden) return; lockedToast.classList.add('is-leaving'); lockedToastHideTimer = window.setTimeout(function () { lockedToast.hidden = true; lockedToast.classList.remove('is-leaving'); lockedToastHideTimer = null; }, 180); }
+  function showLockedToast(day) { clearLockedToastTimers(); lockedToast.classList.remove('is-leaving'); lockedToastMessage.textContent = 'Aquesta sorpresa encara no es pot descobrir. Torna el dia ' + day + ' de desembre!'; lockedToast.hidden = false; lockedToastTimer = window.setTimeout(hideLockedToast, 5000); }
   function render() {
     var days = visitedDays(); calendar.textContent = '';
     var rewardByDay = rewards.reduce(function (result, reward) { result[reward.day] = reward; return result; }, {});
@@ -40,7 +48,7 @@
     document.getElementById('calendar-status').textContent = today < '2026-12-01' ? 'Les sorpreses s’obriran a partir de l’1 de desembre.' : today > '2026-12-24' ? 'Totes les sorpreses ja estan disponibles.' : 'Avui pots descobrir les sorpreses que ja han arribat.';
   }
   function openReward(reward, button) {
-    if (window.AdventDates.dayState(reward.day) === 'locked') { announce('Aquesta sorpresa encara no es pot descobrir. Torna el dia ' + reward.day + ' de desembre!'); return; }
+    if (window.AdventDates.dayState(reward.day) === 'locked') { showLockedToast(reward.day); return; }
     button.classList.add('is-opening'); window.setTimeout(function () { button.classList.remove('is-opening'); }, 550);
     remember(reward.day); opener = button;
     document.getElementById('modal-date').textContent = 'Dia ' + formattedDate(reward.day);
@@ -53,9 +61,9 @@
     else { var pending = document.createElement('p'); pending.className = 'pending'; pending.textContent = 'Aquesta sorpresa s’està preparant'; extra.appendChild(pending); }
     modal.hidden = false; document.body.classList.add('modal-open'); dialog.focus(); render();
   }
-  function announce(message) { var status = document.getElementById('calendar-status'); status.textContent = message; }
   function closeModal() { if (modal.hidden) return; modal.hidden = true; document.body.classList.remove('modal-open'); if (opener) opener.focus(); }
   closeButton.addEventListener('click', closeModal); modal.querySelector('[data-close-modal]').addEventListener('click', closeModal);
+  closeLockedToastButton.addEventListener('click', hideLockedToast);
   document.addEventListener('keydown', function (event) { if (modal.hidden) return; if (event.key === 'Escape') closeModal(); if (event.key === 'Tab') { var focusable = modal.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])'); var list = Array.from(focusable); if (!list.length) return; var first = list[0], last = list[list.length - 1]; if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); } } });
   window.AdventCalendar = { madridDate: window.AdventDates.madridDate, dayState: window.AdventDates.dayState, isSafeUrl: isSafeUrl };
   render();

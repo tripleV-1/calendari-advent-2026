@@ -23,6 +23,9 @@
   function clearLockedToastTimers() { if (lockedToastTimer) window.clearTimeout(lockedToastTimer); if (lockedToastHideTimer) window.clearTimeout(lockedToastHideTimer); lockedToastTimer = null; lockedToastHideTimer = null; }
   function hideLockedToast() { clearLockedToastTimers(); if (lockedToast.hidden) return; lockedToast.classList.add('is-leaving'); lockedToastHideTimer = window.setTimeout(function () { lockedToast.hidden = true; lockedToast.classList.remove('is-leaving'); lockedToastHideTimer = null; }, 180); }
   function showLockedToast(day) { clearLockedToastTimers(); lockedToast.classList.remove('is-leaving'); lockedToastMessage.textContent = 'Aquesta sorpresa encara no es pot descobrir. Torna el dia ' + day + ' de desembre!'; lockedToast.hidden = false; lockedToastTimer = window.setTimeout(hideLockedToast, 5000); }
+  function appendPhysicalGift(container, reward) { var hint = document.createElement('p'); hint.className = 'hint'; hint.textContent = 'Pista: ' + reward.hint; container.appendChild(hint); }
+  function appendDigitalGift(container, reward) { if (!isSafeUrl(reward.url)) { var pending = document.createElement('p'); pending.className = 'pending'; pending.textContent = 'Aquesta sorpresa s’està preparant'; container.appendChild(pending); return; } var wrap = document.createElement('div'); wrap.className = 'digital-gift'; var link = document.createElement('a'); link.className = 'gift-link'; link.href = reward.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Obre la sorpresa'; try { var qr = document.createElement('div'); qr.className = 'qr'; qr.innerHTML = window.LocalQR.svg(reward.url); wrap.appendChild(qr); } catch (_) { var qrError = document.createElement('p'); qrError.className = 'pending'; qrError.textContent = 'No s’ha pogut generar el codi QR. Pots obrir la sorpresa amb l’enllaç.'; wrap.appendChild(qrError); } wrap.appendChild(link); container.appendChild(wrap); }
+  function appendMixedGift(container, reward) { var physical = document.createElement('section'); physical.className = 'reward-part'; var physicalTitle = document.createElement('h3'); physicalTitle.textContent = 'Primera sorpresa'; var physicalIntro = document.createElement('p'); physicalIntro.textContent = 'Segueix la pista per descobrir una de les sorpreses d’avui.'; physical.append(physicalTitle, physicalIntro); appendPhysicalGift(physical, reward); var digital = document.createElement('section'); digital.className = 'reward-part'; var digitalTitle = document.createElement('h3'); digitalTitle.textContent = 'Segona sorpresa'; var digitalIntro = document.createElement('p'); digitalIntro.textContent = 'Escaneja el codi o obre l’enllaç per descobrir l’altra sorpresa.'; digital.append(digitalTitle, digitalIntro); appendDigitalGift(digital, reward); container.append(physical, digital); }
   function render() {
     var days = visitedDays(); calendar.textContent = '';
     var rewardByDay = rewards.reduce(function (result, reward) { result[reward.day] = reward; return result; }, {});
@@ -52,13 +55,13 @@
     button.classList.add('is-opening'); window.setTimeout(function () { button.classList.remove('is-opening'); }, 550);
     remember(reward.day); opener = button;
     document.getElementById('modal-date').textContent = 'Dia ' + formattedDate(reward.day);
-    document.getElementById('modal-type').textContent = reward.type === 'digital' ? 'Regal digital' : 'Regal físic';
+    document.getElementById('modal-type').textContent = reward.type === 'mixed' ? 'Regal físic i digital' : reward.type === 'digital' ? 'Regal digital' : 'Regal físic';
     document.getElementById('modal-title').textContent = visibleTitle(reward);
     document.getElementById('modal-message').textContent = reward.message;
     var extra = document.getElementById('reward-extra'); extra.textContent = '';
-    if (reward.type === 'physical') { var hint = document.createElement('p'); hint.className = 'hint'; hint.textContent = 'Pista: ' + reward.hint; extra.appendChild(hint); }
-    else if (isSafeUrl(reward.url)) { var wrap = document.createElement('div'); wrap.className = 'digital-gift'; var link = document.createElement('a'); link.className = 'gift-link'; link.href = reward.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Obre enllaç'; try { var qr = document.createElement('div'); qr.className = 'qr'; qr.innerHTML = window.LocalQR.svg(reward.url); wrap.appendChild(qr); } catch (_) { var qrError = document.createElement('p'); qrError.className = 'pending'; qrError.textContent = 'No s’ha pogut generar el codi QR. Pots obrir el llibre amb l’enllaç.'; wrap.appendChild(qrError); } wrap.appendChild(link); extra.appendChild(wrap); }
-    else { var pending = document.createElement('p'); pending.className = 'pending'; pending.textContent = 'Aquesta sorpresa s’està preparant'; extra.appendChild(pending); }
+    if (reward.type === 'physical') appendPhysicalGift(extra, reward);
+    else if (reward.type === 'mixed') appendMixedGift(extra, reward);
+    else appendDigitalGift(extra, reward);
     modal.hidden = false; document.body.classList.add('modal-open'); dialog.focus(); render();
   }
   function closeModal() { if (modal.hidden) return; modal.hidden = true; document.body.classList.remove('modal-open'); if (opener) opener.focus(); }
